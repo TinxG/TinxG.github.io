@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Paper Minigames：面向 Minecraft Paper 26.3 的小游戏插件合集 | 樱花庄</title><meta name="author" content="Ma5h1ro"><meta name="copyright" content="Ma5h1ro"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="包含 MinigameArena、Minecart Explode、TNT Run 与 Shovel War 四个独立 Gradle 项目的 Minecraft Paper 26.3 小游戏插件合集。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Paper Minigames：面向 Minecraft Paper 26.3 的小游戏插件合集">
+<meta property="og:url" content="https://www.ma5h1ro.site/2026/12/20/paper-minigames/index.html">
+<meta property="og:site_name" content="樱花庄">
+<meta property="og:description" content="包含 MinigameArena、Minecart Explode、TNT Run 与 Shovel War 四个独立 Gradle 项目的 Minecraft Paper 26.3 小游戏插件合集。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.ma5h1ro.site/img/article_default_background.webp">
+<meta property="article:published_time" content="2026-12-20T09:24:00.000Z">
+<meta property="article:modified_time" content="2026-12-20T09:26:27.224Z">
+<meta property="article:author" content="Ma5h1ro">
+<meta property="article:tag" content="开源项目">
+<meta property="article:tag" content="Minecraft">
+<meta property="article:tag" content="Paper">
+<meta property="article:tag" content="插件开发">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://www.ma5h1ro.site/img/article_default_background.webp"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Paper Minigames：面向 Minecraft Paper 26.3 的小游戏插件合集",
+  "url": "https://www.ma5h1ro.site/2026/12/20/paper-minigames/",
+  "image": "https://www.ma5h1ro.site/img/article_default_background.webp",
+  "datePublished": "2026-12-20T09:24:00.000Z",
+  "dateModified": "2026-12-20T09:26:27.224Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Ma5h1ro",
+      "url": "https://www.ma5h1ro.site"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.ico"><link rel="canonical" href="https://www.ma5h1ro.site/2026/12/20/paper-minigames/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":-1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Paper Minigames：面向 Minecraft Paper 26.3 的小游戏插件合集',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/custom.css"><meta name="generator" content="Hexo 7.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">7</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">17</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">8</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 档案</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-th-large"></i><span> 应用</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" target="_blank" rel="noopener" href="https://tinxg.github.io/signals_review/"><i class="fa-fw fas fa-wave-square"></i><span> 电信统复习</span></a></li><li><a class="site-page child" target="_blank" rel="noopener" href="https://tinxg.github.io/icdevice_review/"><i class="fa-fw fas fa-microchip"></i><span> 器件导论复习</span></a></li></ul></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/img/article_default_background.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/avatar.jpg" alt="Logo"><span class="site-name">樱花庄</span></a><a class="nav-page-title" href="/"><span class="site-name">Paper Minigames：面向 Minecraft Paper 26.3 的小游戏插件合集</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 档案</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-th-large"></i><span> 应用</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" target="_blank" rel="noopener" href="https://tinxg.github.io/signals_review/"><i class="fa-fw fas fa-wave-square"></i><span> 电信统复习</span></a></li><li><a class="site-page child" target="_blank" rel="noopener" href="https://tinxg.github.io/icdevice_review/"><i class="fa-fw fas fa-microchip"></i><span> 器件导论复习</span></a></li></ul></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Paper Minigames：面向 Minecraft Paper 26.3 的小游戏插件合集</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-20T09:24:00.000Z" title="发表于 2026-12-20 17:24:00">2026-12-20</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-20T09:26:27.224Z" title="更新于 2026-12-20 17:26:27">2026-12-20</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E9%A1%B9%E7%9B%AE/">项目</a><i class="fas fa-angle-right post-meta-separator"></i><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E9%A1%B9%E7%9B%AE/%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91/">游戏开发</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><p><strong>Paper Minigames</strong> 是一套面向 Minecraft Java 版 <strong>Paper 26.3</strong> 的小游戏插件合集。由宿主插件 <strong>MinigameArena</strong> 统一负责组织赛事和管理克隆地图，其余三个玩法插件各自提供局内机制，每个目录都是独立的 Gradle 项目。</p>
+<span id="more"></span>
+
+<h2 id="仓库入口"><a href="#仓库入口" class="headerlink" title="仓库入口"></a>仓库入口</h2><ul>
+<li><strong>GitHub 仓库</strong>：<a target="_blank" rel="noopener" href="https://github.com/TinxG/paper-minigames">https://github.com/TinxG/paper-minigames</a></li>
+</ul>
+<h2 id="插件组成"><a href="#插件组成" class="headerlink" title="插件组成"></a>插件组成</h2><table>
+<thead>
+<tr>
+<th align="left">插件（附使用手册）</th>
+<th align="left">当前源码版本</th>
+<th align="left">构建产物</th>
+<th align="left">职责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><a target="_blank" rel="noopener" href="https://github.com/TinxG/paper-minigames/blob/main/minigame_arena/README.md">MinigameArena</a></td>
+<td align="left"><code>2.2.4</code></td>
+<td align="left"><code>minigame-arena-2.2.4.jar</code></td>
+<td align="left">大厅菜单、名单、Multiverse 地图克隆、倒计时、旁观和计分</td>
+</tr>
+<tr>
+<td align="left"><a target="_blank" rel="noopener" href="https://github.com/TinxG/paper-minigames/blob/main/minecart_explode_plugin/README.md">Minecart Explode</a></td>
+<td align="left"><code>1.1.0</code></td>
+<td align="left"><code>minecart-explode-plugin-1.1.0.jar</code></td>
+<td align="left">TNT 矿车发射、加速、引信和对战装备</td>
+</tr>
+<tr>
+<td align="left"><a target="_blank" rel="noopener" href="https://github.com/TinxG/paper-minigames/blob/main/tnt_run/README.md">TNT Run</a></td>
+<td align="left"><code>1.2.3</code></td>
+<td align="left"><code>tnt-run-1.2.3.jar</code></td>
+<td align="left">沙子、砂砾和红沙的踩踏下落、死亡高度和方块保护</td>
+</tr>
+<tr>
+<td align="left"><a target="_blank" rel="noopener" href="https://github.com/TinxG/paper-minigames/blob/main/shovel_war/README.md">Shovel War</a></td>
+<td align="left"><code>1.0.2</code></td>
+<td align="left"><code>shovel-war-1.0.2.jar</code></td>
+<td align="left">固定钻石铲、雪块挖掘规则和死亡高度</td>
+</tr>
+</tbody></table>
+<h2 id="从源码构建"><a href="#从源码构建" class="headerlink" title="从源码构建"></a>从源码构建</h2><p>需要安装 <strong>JDK 25</strong>（Wrapper 使用 Gradle <code>9.9.1</code>，首次构建需联网获取依赖）。在仓库根目录执行：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># Windows PowerShell</span></span><br><span class="line"><span class="variable">$projects</span> = <span class="string">&#x27;minigame_arena&#x27;</span>, <span class="string">&#x27;minecart_explode_plugin&#x27;</span>, <span class="string">&#x27;tnt_run&#x27;</span>, <span class="string">&#x27;shovel_war&#x27;</span></span><br><span class="line"><span class="keyword">foreach</span> (<span class="variable">$project</span> <span class="keyword">in</span> <span class="variable">$projects</span>) &#123;</span><br><span class="line">    &amp; <span class="string">&quot;./<span class="variable">$project</span>/gradlew.bat&quot;</span> <span class="literal">-p</span> <span class="variable">$project</span> clean build</span><br><span class="line">    <span class="keyword">if</span> (<span class="variable">$LASTEXITCODE</span> <span class="operator">-ne</span> <span class="number">0</span>) &#123; <span class="keyword">throw</span> <span class="string">&quot;构建失败 <span class="variable">$project</span>&quot;</span> &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>Linux &#x2F; macOS：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">set</span> -e</span><br><span class="line"><span class="keyword">for</span> project <span class="keyword">in</span> minigame_arena minecart_explode_plugin tnt_run shovel_war; <span class="keyword">do</span></span><br><span class="line">    <span class="string">&quot;./<span class="variable">$project</span>/gradlew&quot;</span> -p <span class="string">&quot;<span class="variable">$project</span>&quot;</span> clean build</span><br><span class="line"><span class="keyword">done</span></span><br></pre></td></tr></table></figure>
+
+<p>各个模块的 JAR 产物输出在各自的 <code>build/libs/</code> 目录下，<code>build</code> 同时会运行宿主已有的 JUnit 测试。</p>
+<h2 id="快速部署流程"><a href="#快速部署流程" class="headerlink" title="快速部署流程"></a>快速部署流程</h2><ol>
+<li>使用 <strong>Java 25</strong> 启动 Paper 26.3，并安装 <strong>Multiverse-Core</strong>（支持宿主管理与克隆地图）。可选装 PlaceholderAPI 与 TAB 配置计分板。</li>
+<li>停服备份原有配置与模板世界，将四个 JAR 放入 <code>plugins/</code>（每个插件仅保留一个版本）。</li>
+<li>重启后运行 <code>/plugins</code> 确认启用。MinigameArena 在 Bukkit 中的插件名为 <code>DuelArena</code>，配置位于 <code>plugins/DuelArena/config.yml</code>。</li>
+<li>在大厅返回点执行 <code>/duel setlobby</code>，用 Multiverse 加载模板世界并按各手册配置出生点、旁观点和玩法参数。</li>
+<li>使用 <code>/minigame validate</code> 检查配置，通过大厅回响指南针或 <code>/minigame join &lt;游戏&gt; &lt;在线玩家&gt;</code> 报名，再用 <code>/minigame start &lt;游戏&gt;</code> 开局；游戏 ID 为 <code>minecart_explode</code>、<code>tnt_run</code>、<code>shovel_war</code>。</li>
+</ol>
+<blockquote>
+<p>如果只需要基础玩法，也可以单独安装某个玩法 JAR，在测试世界中使用对应手册里的管理命令操作。</p>
+</blockquote>
+<h2 id="常见问题排查"><a href="#常见问题排查" class="headerlink" title="常见问题排查"></a>常见问题排查</h2><ul>
+<li><strong>启动报 Java 版本错误</strong>：检查启动脚本实际调用的 <code>java -version</code> 是否为 25。</li>
+<li><strong>开局失败或无法克隆地图</strong>：确认 Multiverse-Core、模板世界和对应玩法插件都已启用，执行 <code>/minigame validate &lt;游戏&gt;</code>。</li>
+<li><strong>TNT Run &#x2F; Shovel War 未触发</strong>：在克隆世界执行 <code>/tntrun status</code> 或 <code>/shovelwar status</code>，确认参赛者处于生存模式。</li>
+<li><strong>计分侧边栏闪烁或被覆盖</strong>：在宿主原版侧边栏和 TAB 侧边栏之间只启用一种。</li>
+</ul>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://www.ma5h1ro.site">Ma5h1ro</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://www.ma5h1ro.site/2026/12/20/paper-minigames/">https://www.ma5h1ro.site/2026/12/20/paper-minigames/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://www.ma5h1ro.site" target="_blank">樱花庄</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/">开源项目</a><a class="post-meta__tags" href="/tags/Minecraft/">Minecraft</a><a class="post-meta__tags" href="/tags/Paper/">Paper</a><a class="post-meta__tags" href="/tags/%E6%8F%92%E4%BB%B6%E5%BC%80%E5%8F%91/">插件开发</a></div><div class="post-share"><div class="social-share" data-image="/img/article_default_background.webp" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/12/20/bga-music-pv-pipeline/" title="bga-music-pv-pipeline：端到端 GPU 加速 Music PV / 音游 BGA 制作管线与 Agent Skill"><img class="cover" src="/img/article_default_background.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">bga-music-pv-pipeline：端到端 GPU 加速 Music PV / 音游 BGA 制作管线与 Agent Skill</div></div><div class="info-2"><div class="info-item-1">bga-music-pv-pipeline 是一套端到端 GPU 加速的 Music PV &#x2F; 音游 BGA 制作管线与可复用 Agent Skill，目标输出规格为 1080p60 20Mbps 成片与 4K 16:9 封面。 它将确定性 180 Hz 音频 DSP 特征提取、Three.js 4× MSAA PBR + 自定义 GLSL 着色器、Headless Chrome WebGL2 多进程并行渲染与 FFmpeg h264_nvenc 编码整合到一套工作流中，并内置 “冷峻建筑明暗对比 BGA（Cold Architectural Chiaroscuro BGA）” 视觉规范与防穿帮运镜法则。   仓库入口 GitHub 仓库：https://github.com/TinxG/bga-music-pv-pipeline 中文 README：README.zh-CN.md  核心特性 确定性 180 Hz → 60 fps 音频 DSP 管线（scripts/extract_audio_features.py + scripts/audio_bridge.js...</div></div></div></a><a class="pagination-related" href="/2026/12/20/hatb-study/" title="HATB：基于 HBM V-die 的热点自适应热桥设计与 COMSOL 二维热仿真验证"><img class="cover" src="/img/article_default_background.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">HATB：基于 HBM V-die 的热点自适应热桥设计与 COMSOL 二维热仿真验证</div></div><div class="info-2"><div class="info-item-1">HATB（Heatspot-Adaptive Thermal Bridge，热点自适应热桥） 是以 HBM V-die 对流受限散热路径为背景的一项 COMSOL 6.4 二维稳态热仿真研究。核心思路是在热点附近布置贯穿 BEOL 并连接钝化层的铜热桥，在不大幅增加总铜投影面积的前提下降低热点到冷却边界的局部热阻。   仓库与资料入口 GitHub 仓库：https://github.com/TinxG/HATB_Study 综合实验报告：PDF 版本 &#x2F; Markdown 源稿 课堂展示材料：PPTX &#x2F; PDF 复现指南：docs&#x2F;REPRODUCTION_GUIDE.md  核心研究结论 D1 初版 HATB 只明显降低了 BEOL 内部温差（E1 中由 1.545 K 降至 0.010 K），但全局 Tmax 仅降低约 0.007 K，没有解决整体热瓶颈。 改进截面与布局后收益显著：D2 宽焊盘截面相对无桥基线降低 0.219 K；在相同 1560 μm² 总铜投影面积下，8 点均匀分布的 HATB-N8 相对中心单桥布局再降低 0.996 ...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/12/20/bga-music-pv-pipeline/" title="bga-music-pv-pipeline：端到端 GPU 加速 Music PV &#x2F; 音游 BGA 制作管线与 Agent Skill"><img class="cover" src="/img/article_default_background.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-20</div><div class="info-item-2">bga-music-pv-pipeline：端到端 GPU 加速 Music PV &#x2F; 音游 BGA 制作管线与 Agent Skill</div></div><div class="info-2"><div class="info-item-1">bga-music-pv-pipeline 是一套端到端 GPU 加速的 Music PV &#x2F; 音游 BGA 制作管线与可复用 Agent Skill，目标输出规格为 1080p60 20Mbps 成片与 4K 16:9 封面。 它将确定性 180 Hz 音频 DSP 特征提取、Three.js 4× MSAA PBR + 自定义 GLSL 着色器、Headless Chrome WebGL2 多进程并行渲染与 FFmpeg h264_nvenc 编码整合到一套工作流中，并内置 “冷峻建筑明暗对比 BGA（Cold Architectural Chiaroscuro BGA）” 视觉规范与防穿帮运镜法则。   仓库入口 GitHub 仓库：https://github.com/TinxG/bga-music-pv-pipeline 中文 README：README.zh-CN.md  核心特性 确定性 180 Hz → 60 fps 音频 DSP 管线（scripts/extract_audio_features.py + scripts/audio_bridge.js...</div></div></div></a><a class="pagination-related" href="/2026/12/20/hatb-study/" title="HATB：基于 HBM V-die 的热点自适应热桥设计与 COMSOL 二维热仿真验证"><img class="cover" src="/img/article_default_background.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-20</div><div class="info-item-2">HATB：基于 HBM V-die 的热点自适应热桥设计与 COMSOL 二维热仿真验证</div></div><div class="info-2"><div class="info-item-1">HATB（Heatspot-Adaptive Thermal Bridge，热点自适应热桥） 是以 HBM V-die 对流受限散热路径为背景的一项 COMSOL 6.4 二维稳态热仿真研究。核心思路是在热点附近布置贯穿 BEOL 并连接钝化层的铜热桥，在不大幅增加总铜投影面积的前提下降低热点到冷却边界的局部热阻。   仓库与资料入口 GitHub 仓库：https://github.com/TinxG/HATB_Study 综合实验报告：PDF 版本 &#x2F; Markdown 源稿 课堂展示材料：PPTX &#x2F; PDF 复现指南：docs&#x2F;REPRODUCTION_GUIDE.md  核心研究结论 D1 初版 HATB 只明显降低了 BEOL 内部温差（E1 中由 1.545 K 降至 0.010 K），但全局 Tmax 仅降低约 0.007 K，没有解决整体热瓶颈。 改进截面与布局后收益显著：D2 宽焊盘截面相对无桥基线降低 0.219 K；在相同 1560 μm² 总铜投影面积下，8 点均匀分布的 HATB-N8 相对中心单桥布局再降低 0.996 ...</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="twikoo-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Ma5h1ro</div><div class="author-info-description">Ma5h1ro 的个人博客，分享技术、生活与思考</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">7</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">17</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">8</div></a></div><a id="card-info-btn" href="javascript:void(0);"><i class="fas fa-heart"></i><span>0</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/TinxG" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="https://space.bilibili.com/304673155" target="_blank" title="Bilibili"><i class="fab fa-bilibili" style="color: #FB7299;"></i></a><a class="social-icon" href="https://bangumi.tv/user/682543" target="_blank" title="Bangumi"><i class="fas fa-tv" style="color: #F09199;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%93%E5%BA%93%E5%85%A5%E5%8F%A3"><span class="toc-number">1.</span> <span class="toc-text">仓库入口</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8F%92%E4%BB%B6%E7%BB%84%E6%88%90"><span class="toc-number">2.</span> <span class="toc-text">插件组成</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%8E%E6%BA%90%E7%A0%81%E6%9E%84%E5%BB%BA"><span class="toc-number">3.</span> <span class="toc-text">从源码构建</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BF%AB%E9%80%9F%E9%83%A8%E7%BD%B2%E6%B5%81%E7%A8%8B"><span class="toc-number">4.</span> <span class="toc-text">快速部署流程</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E6%8E%92%E6%9F%A5"><span class="toc-number">5.</span> <span class="toc-text">常见问题排查</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/20/bga-music-pv-pipeline/" title="bga-music-pv-pipeline：端到端 GPU 加速 Music PV / 音游 BGA 制作管线与 Agent Skill"><img src="/img/article_default_background.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="bga-music-pv-pipeline：端到端 GPU 加速 Music PV / 音游 BGA 制作管线与 Agent Skill"/></a><div class="content"><a class="title" href="/2026/12/20/bga-music-pv-pipeline/" title="bga-music-pv-pipeline：端到端 GPU 加速 Music PV / 音游 BGA 制作管线与 Agent Skill">bga-music-pv-pipeline：端到端 GPU 加速 Music PV / 音游 BGA 制作管线与 Agent Skill</a><time datetime="2026-12-20T09:26:00.000Z" title="发表于 2026-12-20 17:26:00">2026-12-20</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/20/paper-minigames/" title="Paper Minigames：面向 Minecraft Paper 26.3 的小游戏插件合集"><img src="/img/article_default_background.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Paper Minigames：面向 Minecraft Paper 26.3 的小游戏插件合集"/></a><div class="content"><a class="title" href="/2026/12/20/paper-minigames/" title="Paper Minigames：面向 Minecraft Paper 26.3 的小游戏插件合集">Paper Minigames：面向 Minecraft Paper 26.3 的小游戏插件合集</a><time datetime="2026-12-20T09:24:00.000Z" title="发表于 2026-12-20 17:24:00">2026-12-20</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/20/hatb-study/" title="HATB：基于 HBM V-die 的热点自适应热桥设计与 COMSOL 二维热仿真验证"><img src="/img/article_default_background.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="HATB：基于 HBM V-die 的热点自适应热桥设计与 COMSOL 二维热仿真验证"/></a><div class="content"><a class="title" href="/2026/12/20/hatb-study/" title="HATB：基于 HBM V-die 的热点自适应热桥设计与 COMSOL 二维热仿真验证">HATB：基于 HBM V-die 的热点自适应热桥设计与 COMSOL 二维热仿真验证</a><time datetime="2026-12-20T09:22:00.000Z" title="发表于 2026-12-20 17:22:00">2026-12-20</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/20/back-of-blank/" title="空白的背面"><img src="/img/article_default_background.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="空白的背面"/></a><div class="content"><a class="title" href="/2026/12/20/back-of-blank/" title="空白的背面">空白的背面</a><time datetime="2026-12-20T09:20:00.000Z" title="发表于 2026-12-20 17:20:00">2026-12-20</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/20/icdevice-review/" title="集成电路器件导论（第 3–7 章）期末交互式复习工作台使用说明"><img src="/img/article_default_background.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="集成电路器件导论（第 3–7 章）期末交互式复习工作台使用说明"/></a><div class="content"><a class="title" href="/2026/12/20/icdevice-review/" title="集成电路器件导论（第 3–7 章）期末交互式复习工作台使用说明">集成电路器件导论（第 3–7 章）期末交互式复习工作台使用说明</a><time datetime="2026-12-20T09:16:00.000Z" title="发表于 2026-12-20 17:16:00">2026-12-20</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url(/img/blog_main_background.webp);"><div class="footer-flex"><div class="footer-flex-items"><div class="footer-flex-item"><div class="footer-flex-title">致谢</div><div class="footer-flex-content"><a href="https://hexo.io/zh-cn/" target="_blank" title="Hexo">Hexo</a><a href="https://butterfly.js.org/" target="_blank" title="Butterfly">Butterfly</a><a href="https://twikoo.js.org/" target="_blank" title="Twikoo">Twikoo</a></div></div></div></div><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Ma5h1ro</span><span class="framework-info"><span class="footer-separator">|</span><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div><div class="footer_custom_text"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" style="margin-right:20px"><img class="icp-icon" src="/img/icp_icon.png" alt="" style="margin-right:5px;vertical-align: middle;"><span>京ICP备2026021515号</span></a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=11010802048226" rel="noreferrer" target="_blank" style="margin-right:20px"><img class="police-icon" src="/img/police_icon.png" alt="" style="margin-right:5px;vertical-align: middle;"><span>京公网安备11010802048226号</span></a><br>
+足が立つこの大地 櫻舞う
+</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+
+  const getCount = () => {
+    const countELement = document.getElementById('twikoo-count')
+    if(!countELement) return
+    twikoo.getCommentsCount({
+      envId: 'https://www.ma5h1ro.site/twikoo',
+      region: '',
+      urls: [window.location.pathname],
+      includeReply: false
+    }).then(res => {
+      countELement.textContent = res[0].count
+    }).catch(err => {
+      console.error(err)
+    })
+  }
+
+  const init = (el = document, path = location.pathname) => {
+    twikoo.init({
+      el: el.querySelector('#twikoo-wrap'),
+      envId: 'https://www.ma5h1ro.site/twikoo',
+      region: '',
+      onCommentLoaded: () => {
+        btf.loadLightbox(document.querySelectorAll('#twikoo .tk-content img:not(.tk-owo-emotion)'))
+      },
+      ...option,
+      path: isShuoshuo ? path : (option && option.path) || path
+    })
+
+    
+
+    isShuoshuo && (window.shuoshuoComment.destroyTwikoo = () => {
+      if (el.children.length) {
+        el.innerHTML = ''
+        el.classList.add('no-comment')
+      }
+    })
+  }
+
+  const loadTwikoo = (el, path) => {
+    if (typeof twikoo === 'object') setTimeout(() => init(el, path), 0)
+    else btf.getScript('https://cdn.jsdelivr.net/npm/twikoo@1.6.44/dist/twikoo.all.min.js').then(() => init(el, path))
+  }
+
+  if (isShuoshuo) {
+    'Twikoo' === 'Twikoo'
+      ? window.shuoshuoComment = { loadComment: loadTwikoo }
+      : window.loadOtherComment = loadTwikoo
+    return
+  }
+
+  if ('Twikoo' === 'Twikoo' || !false) {
+    if (false) btf.loadComment(document.getElementById('twikoo-wrap'), loadTwikoo)
+    else loadTwikoo()
+  } else {
+    window.loadOtherComment = loadTwikoo
+  }
+})()</script></div><script src="/js/like-button.js"></script><script id="canvas_nest" defer="defer" color="0,0,255" opacity="0.7" zIndex="-1" count="117" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/canvas-nest.min.js"></script><script id="click-show-text" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/click-show-text.min.js" data-mobile="false" data-text="Sakura,no,Toki" data-fontsize="20px" data-random="false" async="async"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章..." type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.5.4"></script></div></div></body></html>
