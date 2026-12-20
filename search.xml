@@ -4,6 +4,68 @@
   
     
     <entry>
+      <title>集成电路器件导论（第 3–7 章）期末交互式复习工作台使用说明</title>
+      <link href="/2026/12/20/icdevice-review/"/>
+      <url>/2026/12/20/icdevice-review/</url>
+      
+        <content type="html"><![CDATA[<p>整理了一套针对北京大学集成电路学院（王宗巍老师 2026 秋季学期）《集成电路器件导论》第 3–7 章的期末交互式复习站点，托管于 GitHub Pages（独立仓库，与主博客零耦合）。现在已加入博客右上角 <strong>「应用 → 器件导论复习」</strong> 菜单，也可以通过下方链接直接访问。</p><h2 id="在线入口"><a href="#在线入口" class="headerlink" title="在线入口"></a>在线入口</h2><ul><li><strong>主复习站点</strong>：<a href="https://tinxg.github.io/icdevice_review/">https://tinxg.github.io/icdevice_review&#x2F;</a></li><li><strong>单面 A4 Cheatsheet（网页打印版）</strong>：<a href="https://tinxg.github.io/icdevice_review/cheatsheet.html">cheatsheet.html</a></li><li><strong>单面 A4 Cheatsheet（预导出高清 PDF）</strong>：<a href="https://tinxg.github.io/icdevice_review/IC_Devices_Ch3-7_A4_Cheatsheet.pdf">IC_Devices_Ch3-7_A4_Cheatsheet.pdf</a></li><li><strong>项目源码仓库</strong>：<a href="https://github.com/TinxG/icdevice_review">TinxG&#x2F;icdevice_review</a></li></ul><h2 id="主要内容"><a href="#主要内容" class="headerlink" title="主要内容"></a>主要内容</h2><ol><li><strong>第 3–7 章模块化精讲</strong><ul><li>涵盖 PN 结、金属-半导体结、MOS 电容、MOSFET 晶体管、双极型晶体管 BJT。</li></ul></li><li><strong>6 个可调参交互式 SVG 物理实验台</strong><ul><li>PN 耗尽层</li><li>肖特基 TE → 隧穿</li><li>MOS 五状态 C–V 曲线</li><li>速度饱和与 CMOS VTC</li><li>亚阈值 &#x2F; DIBL 效应</li><li>BJT 四模式与 Early 效应</li></ul></li><li><strong>物理常数与全公式&#x2F;概念查表</strong><ul><li>统一物理常数与第 2 章前置基础速查卡。</li><li>共 86 条公式与概念查表，支持考前遮盖自测与 <code>*拓展</code> 内容一键筛选。</li></ul></li><li><strong>第 3–7 次作业共 26 道习题分步精讲</strong><ul><li>提供分步解析，并支持与对应知识点双向对照跳转。</li></ul></li></ol><h2 id="推荐使用方式与离线使用"><a href="#推荐使用方式与离线使用" class="headerlink" title="推荐使用方式与离线使用"></a>推荐使用方式与离线使用</h2><ul><li><strong>理解物理图像</strong>：复习每一章时配合对应的可调参 SVG 物理实验台拖动参数，直观观察耗尽层、C–V、VTC 等曲线变化。</li><li><strong>考前自测</strong>：在 86 条公式&#x2F;概念查表中开启遮盖自测，并按需筛选 <code>*拓展</code> 条目；需要纸质速查时可直接打开网页打印版或下载预导出高清 PDF。</li><li><strong>离线使用</strong>：站点内置 KaTeX 字体与渲染引擎，无外部联网依赖；下载仓库后直接双击 <code>index.html</code> 即可离线浏览。</li></ul>]]></content>
+      
+      
+      <categories>
+          
+          <category> 应用 </category>
+          
+          <category> 学习工具 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 集成电路器件导论 </tag>
+            
+            <tag> 期末复习 </tag>
+            
+            <tag> 交互式网页 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>电路、信号与系统期末交互式复习工作台使用说明</title>
+      <link href="/2026/12/20/signals-review/"/>
+      <url>/2026/12/20/signals-review/</url>
+      
+        <content type="html"><![CDATA[<p>整理了一套面向《电路、信号与系统》期末复习的纯静态交互式网页工作台，内容严格依据张雅聪老师课程课件（第五讲 FT ～ 第八讲 <code>H(s)</code>）与期末作业（HW4–HW7）。现在已加入博客右上角 <strong>「应用 → 电信统复习」</strong> 菜单，也可以通过下方链接直接访问。</p><h2 id="在线入口"><a href="#在线入口" class="headerlink" title="在线入口"></a>在线入口</h2><ul><li><strong>主复习站点</strong>：<a href="https://tinxg.github.io/signals_review/">https://tinxg.github.io/signals_review&#x2F;</a></li><li><strong>考试用 A4 双面纯公式速查表（PDF）</strong>：<a href="https://tinxg.github.io/signals_review/assets/signals-final-cheatsheet-a4.pdf">signals-final-cheatsheet-a4.pdf</a></li><li><strong>项目源码仓库</strong>：<a href="https://github.com/TinxG/signals_review">TinxG&#x2F;signals_review</a></li></ul><h2 id="主要功能"><a href="#主要功能" class="headerlink" title="主要功能"></a>主要功能</h2><ol><li><strong>模块化循序渐进复习（22 个专题）</strong><ul><li>覆盖第五讲傅里叶变换（FT）、第六讲拉普拉斯变换（LT）、第七讲 <code>z</code> 变换（ZT）、第八讲系统函数与系统分析（<code>H(s)</code>）。</li><li>每个专题都包含核心动机、严格定义与公式、物理&#x2F;几何直观、标准解题步骤以及高频易错警示。</li></ul></li><li><strong>全公式与性质查表（99 条）</strong><ul><li>支持即时关键词&#x2F;符号检索与一键复制原始 LaTeX。</li><li>提供 FT ↔ 单边 LT（<code>0-</code>）↔ ZT 横向对照表，方便串联记忆。</li></ul></li><li><strong>HW4–HW7 全部 32 道作业详解</strong><ul><li>配备 28 张主题自适应高清矢量 SVG 图示，结果经 SymPy 符号验算。</li><li>支持「思路提示 &#x2F; 标准详解」折叠自测，并与对应知识点、公式双向跳转。</li></ul></li><li><strong>3 个实时交互式信号实验室</strong><ul><li><strong>FT 实验室</strong>：傅里叶级数合成（吉布斯现象与帕塞瓦尔能量占比）+ 时域抽样与频谱混叠演示。</li><li><strong>s 平面实验室</strong>：零极点几何矢量、<code>h(t)</code> 与波特图联动。</li><li><strong>z 平面实验室</strong>：单位圆 ROC、<code>h(n)</code> 杆状图与周期频响 <code>|H(e^(jω))|</code> 联动。</li></ul></li><li><strong>考试用 A4 双面纯公式速查表</strong><ul><li>支持网页内嵌预览、浏览器直接 A4 双面打印，也可以直接下载高清矢量 PDF（仅含公式、变换表、定义与必要条件）。</li></ul></li></ol><h2 id="推荐使用方式与特性"><a href="#推荐使用方式与特性" class="headerlink" title="推荐使用方式与特性"></a>推荐使用方式与特性</h2><ul><li><strong>按章节刷题</strong>：先过专题卡片理清定义和易错点，再跳到对应的 HW4–HW7 习题展开「思路提示」，卡住再看「标准详解」，并借助 <code>localStorage</code> 记录自己的掌握进度。</li><li><strong>考前速查</strong>：用公式查表检索薄弱变换性质，或直接打印 A4 双面速查表。</li><li><strong>外观与路由</strong>：默认暗色示波器（Signal Lab）主题，支持一键切换浅色纸感模式；采用 100% 相对路径 + Hash 路由。</li><li><strong>支持完全离线</strong>：内置 KaTeX <code>0.19.1</code> 字体资源，零外部 CDN 依赖；下载仓库后直接双击 <code>index.html</code> 即可在本地离线打开。</li></ul>]]></content>
+      
+      
+      <categories>
+          
+          <category> 应用 </category>
+          
+          <category> 学习工具 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 期末复习 </tag>
+            
+            <tag> 交互式网页 </tag>
+            
+            <tag> 信号与系统 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>Hello World</title>
       <link href="/2026/04/14/hello-world/"/>
       <url>/2026/04/14/hello-world/</url>
